@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        #resume-content {
+            width: 794px; /* A4 width in px */
+            min-height: 1123px; /* A4 height in px */
+            margin: 20px auto;
+            padding: 40px 50px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.15);
+            box-sizing: border-box;
+        }
+
+        .header {
+            display: table;
+            width: 100%;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 15px;
+        }
+
+        .header-left, .header-right {
+            display: table-cell;
+            vertical-align: top;
+        }
+
+        .header-left {
+            width: 70%;
+        }
+
+        .header-right {
+            width: 30%;
+            text-align: right;
+        }
+
+        .header-left h2 {
+            font-weight: 700;
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+
+        .header-left p {
+            font-size: 14px;
+            margin: 2px 0;
+        }
+
+        .header-right img {
+            width: 100px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #007bff;
+        }
+
+        .section {
+            margin-top: 25px;
+        }
+
+        .section h4 {
+            font-weight: 600;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            color: #007bff;
+            font-size: 16px;
+        }
+
+        .section p, .section li {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .two-columns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .column {
+            flex: 1;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        .download-btn, .back-btn {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+        }
+
+        @media print {
+            .download-btn,
+            .back-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Back Button -->
+<div class="back-btn">
+    <a href="http://127.0.0.1:8000/resume/templates/" class="btn btn-outline-primary">
+        ← Back to Main Page
+    </a>
+</div>
+
+<!-- Resume Content -->
+<div id="resume-content">
+    {% for customer in customers %}
+    <div class="header">
+        <div class="header-left">
+            <h2>{{ customer.name }}</h2>
+            <p><strong>Role:</strong> {{ customer.role }}</p>
+            <p><strong>Email:</strong> {{ customer.email }}</p>
+            <p><strong>Phone:</strong> {{ customer.number }}</p>
+            <p><strong>City:</strong> {{ customer.city }}</p>
+        </div>
+        <div class="header-right">
+            <img src="{{ customer.image.url }}" alt="Profile Picture">
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="section">
+        <h4>Profile Summary</h4>
+        {% for s in summarys %}
+            <p>{{ s.summary }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h4>Education</h4>
+        {% for e in educations %}
+            <p><strong>{{ e.year }}:</strong> {{ e.education }}, {{ e.college }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h4>Projects</h4>
+        {% for p in projects %}
+            <p><strong>{{ p.title }}</strong><br><small>{{ p.description }}</small></p>
+        {% endfor %}
+    </div>
+
+    <div class="two-columns">
+        <div class="column">
+            <div class="section">
+                <h4>Skills</h4>
+                {% for s in skills %}
+                    <p>{{ s.skill }} ({{ s.catagery }}) – {{ s.percentage }}%</p>
+                {% endfor %}
+            </div>
+
+            <div class="section">
+                <h4>Languages</h4>
+                {% for l in languages %}
+                    <p>{{ l.language }} – {{ l.percent }}%</p>
+                {% endfor %}
+            </div>
+
+            <div class="section">
+                <h4>Achievements</h4>
+                <ul>
+                    {% for a in achievements %}
+                        <li>{{ a.title }} - {{ a.description }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="column">
+            <div class="section">
+                <h4>Experience</h4>
+                {% for exp in experiences %}
+                    <p><strong>{{ exp.companyname }}</strong> ({{ exp.fromyear }} - {{ exp.toyear }})</p>
+                {% endfor %}
+            </div>
+
+            <div class="section">
+                <h4>Certifications</h4>
+                <ul>
+                    {% for c in certifications %}
+                        <li>{{ c.title }} ({{ c.validfrom }} to {{ c.validto }})</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="section">
+                <h4>Declaration</h4>
+                {% for d in decs %}
+                    <p>{{ d.dec }}</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Font Awesome CDN (include in <head>) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Download PDF Button -->
+<div class="text-center my-4 download-btn">
+    <button class="btn btn-success" onclick="downloadPDF()">
+        <i class="fa-solid fa-arrow-down"></i> Download PDF
+    </button>
+</div>
+
+
+<!-- PDF Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+    function downloadPDF() {
+        const element = document.getElementById('resume-content');
+        const opt = {
+            margin: 0,
+            filename: 'Elegant_Resume.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+            jsPDF: { unit: 'px', format: [794, 1123], orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>

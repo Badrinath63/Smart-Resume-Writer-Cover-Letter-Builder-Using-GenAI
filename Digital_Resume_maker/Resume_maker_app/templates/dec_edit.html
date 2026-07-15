@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+            	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+</head>
+<body>
+    {% include 'customer_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Update Declaration</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="ftco-section bg-light">
+        <div class="container">
+            <div class="col-md-6">
+                <form action="{% url 'dec_update' %}" method="post" class="bg-light p-4 p-md-5 contact-form">
+                    {% csrf_token %}
+
+
+                        <input type="hidden" class="form-control" name="customer" value="{{ dec.customer.id }}" readonly required>
+                    <div class="form-group">
+<!--                        <label>Id:</label>-->
+                        <input type="hidden" class="form-control" name="id" value="{{ dec.id }}" readonly required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Declaration:</label>
+                        <textarea cols="54" rows="5" name="dec" required class="form-control" placeholder="Edit your declaration...">{{ dec.dec }}</textarea>
+                    </div>
+
+                    <input type="submit" value="Update" class="btn btn-primary py-3 px-5">
+                </form>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

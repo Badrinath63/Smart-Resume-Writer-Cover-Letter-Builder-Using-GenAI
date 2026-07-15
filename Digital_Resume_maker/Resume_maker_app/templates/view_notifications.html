@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+
+    {% include 'admin_header.html' %}
+</head>
+<body>
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Notifications</h2>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="ftco-section bg-light">
+<div class="container">
+    <table class="table table-bordered text-center">
+        <thead class="bg-dark text-white">
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for notification in notifications %}
+            <tr>
+                <td>{{ notification.id }}</td>
+                <td>{{ notification.title }}</td>
+                <td>{{ notification.description }}</td>
+                <td>{{ notification.ndatetime }}</td>
+                <td>
+                    <a href="{% url 'delete_notifications' id=notification.id %}" style="color:red"
+                       onclick="return confirm('Really Want To Delete?')">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: grey;">No Data Found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</section>
+<br><br>
+{% include 'footer.html' %}
+                  </body>
+</html>

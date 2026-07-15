@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+            	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <style>
+        .center-container {
+            min-height: 80vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    {% include 'customer_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Update Language Details</h2>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="ftco-section bg-light center-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <form action="{% url 'language_update' %}" class="bg-white p-4 p-md-5 border rounded shadow" method="post">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+<!--                            <label>Id</label>-->
+                            <input type="hidden" class="form-control" name="customer" value="{{language.customer.id}}" readonly required>
+                        </div>
+
+                        <div class="form-group">
+<!--                            <label>Language Id:</label>-->
+                            <input type="hidden" class="form-control" name="id" value="{{language.id}}" readonly required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Language:</label>
+                            <input type="text" class="form-control" name="language" value="{{language.language}}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Percentage/Proficient:</label>
+                            <input type="number" class="form-control" min="1" max="100" name="percent" value="{{language.percent}}" required>
+                        </div>
+
+                        <input type="submit" value="Submit" class="btn btn-primary py-2 px-4 mt-3">
+                        <p class="text-success mt-2">{{ msg }}</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {% include 'footer.html' %}
+</body>
+</html>

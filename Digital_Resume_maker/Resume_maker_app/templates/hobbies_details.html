@@ -1,0 +1,153 @@
+{% load static %}
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  {% include 'customer_header.html' %}
+
+  <style>
+    .hobbies-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+        margin: 20px;
+    }
+
+    .hobby-card {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .hobby-header {
+        margin-bottom: 10px;
+    }
+
+    .hobby-title {
+        font-weight: 600;
+        color: #333;
+        font-size: 1rem;
+        margin-bottom: 10px;
+        word-break: break-word;
+    }
+
+    .hobby-content {
+        color: #555;
+        white-space: pre-line;
+        word-break: break-word;
+        font-size: 0.95rem;
+        flex-grow: 1;
+        margin-bottom: 20px;
+    }
+
+    .hobby-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: auto;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn-edit {
+        background-color: #28a745;
+        color: white;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+        color: white;
+    }
+
+    .add-hobby-container {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    .btn-add {
+        background: #007bff;
+        color: white;
+        padding: 10px 24px;
+        border-radius: 5px;
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+    .no-hobbies {
+        text-align: center;
+        padding: 40px;
+        border: 2px dashed #ddd;
+        border-radius: 10px;
+        margin: 40px auto;
+        background: white;
+        max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background Section -->
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Hobbies Details</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+  <div class="container">
+
+    <div class="add-hobby-container">
+      <a href="{% url 'add_hobbies' %}" class="btn-add">+ Add Hobbies</a>
+    </div>
+
+    {% if hobbies %}
+      <div class="hobbies-container">
+        {% for hobbie in hobbies %}
+          <div class="hobby-card">
+<!--            <div class="hobby-header">-->
+<!--              <div class="hobby-title">{{ forloop.counter }}. {{ hobbie.customer.email }}</div>-->
+<!--            </div>-->
+            <div class="hobby-content">
+              {{ hobbie.hobbies }}
+            </div>
+            <div class="hobby-actions">
+              <a class="btn-edit" href="{% url 'hobbies_edit' hobbie.id %}">Edit</a>
+              <a class="btn-delete" href="{% url 'hobbies_delete' hobbie.id %}" onclick="return confirm('Are you sure you want to delete this hobby?');">Delete</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="no-hobbies">
+        <h4 style="color:teal">No Hobbies Added Yet</h4>
+        <p>You haven't added any hobbies to your profile.</p>
+<!--        <a href="{% url 'add_hobbies' %}" class="btn-add">+ Add Hobby</a>-->
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

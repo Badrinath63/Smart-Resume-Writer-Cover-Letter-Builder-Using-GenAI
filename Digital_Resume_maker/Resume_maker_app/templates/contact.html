@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+            	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+    <style>
+        .contact-box {
+            background: #111;
+            padding: 40px 0;
+            color: white;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 30px;
+            border-radius: 10px;
+            width: 220px;
+            text-align: center;
+        }
+
+        .box .icon {
+            background: #222;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box .icon i {
+            font-size: 28px;
+            color: orange;
+        }
+
+        .box h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .box p {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        @media print {
+            .alert {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+{% include 'header.html' %}
+
+<!-- Hero Section -->
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Contact Us</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section class="ftco-section contact-section ftco-no-pb" id="contact-section">
+    <div class="container">
+        <div class="row no-gutters block-9">
+            <div class="col-md-6 order-md-last d-flex">
+                <form action="{% url 'contactpage' %}" class="bg-light p-4 p-md-5 contact-form" method="post">
+                    {% csrf_token %}
+
+                    <!-- Message Alert -->
+                    {% if msg %}
+                        {% if "success" in msg|lower %}
+                            <div id="msg-box" class="alert alert-success alert-dismissible fade show" role="alert">
+                                {{ msg }}
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                        {% else %}
+                               <h6 style="color:green">  {{ msg }} </h6>
+
+                        {% endif %}
+                    {% endif %}
+
+                    <!-- Contact Inputs -->
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" name="sub" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="msg" cols="30" rows="7" class="form-control" placeholder="Message" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="Send Message" class="btn btn-primary py-3 px-5">
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-md-6 d-flex">
+                <div class="img" style="background-image: url({% static 'images/about.jpg' %}); width:100%; background-size: cover;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Info Icons -->
+<section class="contact-box">
+    <div class="container text-center">
+        <div class="contact-info">
+            <div class="box">
+                <div class="icon"><i class="fas fa-paper-plane"></i></div>
+                <h3>Email Address</h3>
+            </div>
+            <div class="box">
+                <div class="icon"><i class="fas fa-globe"></i></div>
+                <h3>Website</h3>
+            </div>
+            <div class="box">
+                <div class="icon"><i class="fas fa-phone"></i></div>
+                <h3>Phone</h3>
+            </div>
+            <div class="box">
+                <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Location</h3>
+                <p>India</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<br><br>
+
+{% include 'footer.html' %}
+
+<!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Auto-dismiss alert after 5 seconds -->
+<script>
+    setTimeout(function () {
+        const msgBox = document.getElementById("msg-box");
+        if (msgBox) {
+            msgBox.classList.remove("show");
+            msgBox.classList.add("fade");
+            setTimeout(() => msgBox.style.display = "none", 500); // remove after fade out
+        }
+    }, 5000);
+</script>
+
+</body>
+</html>

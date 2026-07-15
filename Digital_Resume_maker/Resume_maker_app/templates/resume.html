@@ -1,0 +1,263 @@
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+          	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .profile-img-passport {
+      width: 150px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .resume-section {
+      margin-bottom: 25px;
+    }
+
+    .resume-section h2 {
+      border-bottom: 2px solid #dee2e6;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      color: #343a40;
+    }
+
+    .progress {
+      height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .no-print {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* A4 sizing for screen */
+    #resume-section {
+      background: #fff;
+      width: 794px;
+      min-height: 1123px;
+      margin: 30px auto;
+      padding: 40px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      box-sizing: border-box;
+    }
+
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      #resume-section {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 20mm !important;
+        box-shadow: none;
+      }
+
+      .no-print, .navbar, .footer, .ftco-section.img {
+        display: none !important;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      #resume-section, #resume-section * {
+        visibility: visible;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Optional Header -->
+{% include 'customer_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Resume</h2>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="ftco-section bg-light " >
+<div class="container">
+<!-- Resume Container -->
+<section class="container" id="resume-section">
+
+  <!-- Customer Details -->
+  {% for customer in customers %}
+  <div class="d-flex align-items-start mb-4">
+    <div>
+      <img src="{{ customer.image.url }}" alt="Passport Photo" class="profile-img-passport mr-4">
+    </div>
+    <div>
+      <h2 style="color:black">{{ customer.name }}</h2>
+      <p><strong>Role:</strong> {{ customer.role }}</p>
+      <p><strong>Email:</strong> {{ customer.email }} | <strong>Phone:</strong> {{ customer.number }}</p>
+      <p><strong>City:</strong> {{ customer.city }}</p>
+      <p><strong>Description:</strong> {{ customer.desc }}</p>
+    </div>
+  </div>
+  {% endfor %}
+
+  <!-- About Me -->
+  <div class="resume-section">
+    <h2>About Me</h2>
+    {% for customer in customers %}
+    <ul class="list-unstyled">
+      <li><strong>Gender:</strong> {{ customer.gender }}</li>
+      <li><strong>Email:</strong> {{ customer.email }}</li>
+      <li><strong>Phone:</strong> {{ customer.number }}</li>
+    </ul>
+    {% endfor %}
+  </div>
+
+  <!-- Profile Summary -->
+  <div class="resume-section">
+    <h2>Profile Summary</h2>
+    <ul>
+      {% for summary in summarys %}
+        <li>{{ summary.summary }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Education -->
+  <div class="resume-section">
+    <h2>Education</h2>
+    {% for education in educations %}
+    <p><strong>{{ education.year }} - {{ education.education }}</strong><br>
+      {{ education.stream }} | {{ education.college }} | Area: {{ education.branch }}<br>
+      Marks/Percentage: {{ education.marks }}</p>
+    {% endfor %}
+  </div>
+
+  <!-- Projects -->
+  <div class="resume-section">
+    <h2>Projects</h2>
+    {% for project in projects %}
+    <p><strong>{{ project.title }}</strong><br>
+      Role: {{ project.role }}<br>
+      Technologies: {{ project.technologies }}<br>
+      Responsibility: {{ project.res }}<br>
+      Client: {{ project.client }}<br>
+      Description: {{ project.description }}</p>
+    {% endfor %}
+  </div>
+
+  <!-- Experience -->
+  <div class="resume-section">
+    <h2>Experience</h2>
+    {% for experience in experiences %}
+    <p><strong>{{ experience.companyname }}</strong><br>
+      Role: {{ experience.role }}<br>
+      From: {{ experience.fromyear }} To: {{ experience.toyear }}<br>
+      Total Experience: {{ experience.noyears }}</p>
+    {% endfor %}
+  </div>
+
+  <!-- Skills -->
+  <div class="resume-section">
+    <h2>Skills</h2>
+    {% for skill in skills %}
+    <p><strong>{{ skill.skill }}</strong> ({{ skill.catagery }})</p>
+    <div class="progress">
+      <div class="progress-bar bg-info" role="progressbar" style="width: {{ skill.percentage }}%;">
+        {{ skill.percentage }}%
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Languages -->
+  <div class="resume-section">
+    <h2>Languages</h2>
+    {% for language in languages %}
+    <p><strong>{{ language.language }}</strong></p>
+    <div class="progress">
+      <div class="progress-bar bg-success" role="progressbar" style="width: {{ language.percent }}%;">
+        {{ language.percent }}%
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Hobbies -->
+  <div class="resume-section">
+    <h2>Hobbies</h2>
+    <ul>
+      {% for hobbie in hobbies %}
+        <li>{{ hobbie.hobbies }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Achievements -->
+  <div class="resume-section">
+    <h2>Achievements</h2>
+    <ul>
+      {% for a in achievements %}
+        <li><strong>{{ a.title }}</strong> | {{ a.description }} | {{ a.ayear }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Certifications -->
+  <div class="resume-section">
+    <h2>Certifications</h2>
+    <ul>
+      {% for c in certifications %}
+        <li><strong>{{ c.title }}</strong> |
+          {{ c.description }} |
+          Valid: {{ c.validfrom }} to {{ c.validto }} |
+          Authorized by: {{ c.authorized }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <!-- Declaration -->
+  <div class="resume-section">
+    <h2>Declaration</h2>
+    <ul>
+      {% for dec in decs %}
+        <li>{{ dec.dec }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- Buttons (Not Printed) -->
+<div class="no-print">
+  <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Download Resume</button>
+</div>
+</div></section>
+<!-- Footer -->
+{% include 'footer.html' %}
+</body>
+</html>

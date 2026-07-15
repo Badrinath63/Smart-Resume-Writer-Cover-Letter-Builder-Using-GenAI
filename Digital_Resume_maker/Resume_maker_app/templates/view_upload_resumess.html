@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+
+    {% include 'customer_header.html' %}
+    <style>
+        .card {
+            transition: transform 0.2s;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #333;
+            overflow: auto;
+            height: 60px;
+        }
+        .card-text {
+            color: #666;
+            margin-top: 10px;
+            font-size: 0.95rem;
+        }
+        .btn-download {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            margin-right: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">View Upload Resumes</h2>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="ftco-section bg-light">
+<div class="container">
+        <div class="row">
+            {% if resumess %}
+                {% for resume in resumess %}
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">#{{ forloop.counter }}: Resume</h5>
+                            <p class="card-text">Email: {{ resume.customer.email }}</p>
+                            <a href="{{ resume.ufile.url }}" class="btn-download" download>Download</a>
+                            <a href="/delete_upload_resumess/{{ resume.id }}" class="btn-delete" onclick="return confirm('Really want to delete?')">Delete</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 no-data">
+                    No Resumes Found!!
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

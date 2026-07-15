@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+    <meta charset="UTF-8">
+    	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+</head>
+<body>
+   {% include 'admin_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Update Job Notifications</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="ftco-section bg-light center-container">
+        <div class="container">
+            <div class="col-md-7">
+            <form action="{% url 'job_notifications_update' %}" class="bg-light p-4 p-md-5 contact-form" method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+<!--				  <label>Id</label>-->
+                <input type="hidden" class="form-control" name="id" value="{{notifications.id}}" placeholder="Your Name" readonly required>
+              </div>
+
+
+                <div class="form-group">
+				  <label> Company Name:</label>
+                <input type="text" class="form-control" name="companyname" placeholder="Your Company Name" value="{{notifications.companyname}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Title:</label>
+                <input type="text" class="form-control" name="jobtitle" placeholder="Your Title" value="{{notifications.jobtitle}}" required>
+              </div>
+              <div class="form-group">
+				  <label> Domain:</label>
+                <input type="text" class="form-control" name="category" placeholder="Enter Category" value="{{notifications.category}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Description:</label>
+                    <textarea type="text" class="form-control" name="description" placeholder="Your Description"  required>{{notifications.description}}</textarea>
+              </div>
+
+                <div class="form-group">
+				  <label> Qualification:</label>
+                <input type="text" class="form-control" name="qualification" placeholder="Enter Qualification" value="{{notifications.qualification}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Vacancies:</label>
+                <input type="text" class="form-control" name="vacancies" placeholder="Enter Vacancies" value="{{notifications.vacancies}}" required>
+              </div>
+
+<div class="form-group">
+				  <label> Age Limit:</label>
+                <input type="text" class="form-control" name="agelimit" placeholder="Enter Age Limit" value="{{notifications.agelimit}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Last Date To Apply:</label>
+                <input type="date" class="form-control" name="lastdatetoapply" placeholder="Enter Last Date To Apply" value="{{notifications.lastdatetoapply|date:'Y-m-d'}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Interview Date:</label>
+                <input type="date" class="form-control" name="interviewdate" placeholder="Enter Interview Date" value="{{notifications.interviewdate|date:'Y-m-d'}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Salary:</label>
+                <input type="text" class="form-control" name="salary" placeholder="Enter Salary" value="{{notifications.salary}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Location:</label>
+                <input type="text" class="form-control" name="location" placeholder="Enter Location" value="{{notifications.location}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Skills required:</label>
+                <input type="text" class="form-control" name="skillsrequired" placeholder="Enter Skills required" value="{{notifications.skillsrequired}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Experience:</label>
+                <input type="text" class="form-control" name="experience" placeholder="Enter Experience" value="{{notifications.experience}}" required>
+              </div>
+
+                  <div class="form-group">
+				  <label>Application Url:</label>
+                <input type="url" class="form-control" name="application_link" placeholder="Application link" value="{{notifications.application_link}}" required>
+              </div>
+
+                 <div class="form-group">
+				  <label> Primary Skill:</label>
+                <input type="text" class="form-control" name="primary_skill" placeholder="Enter Primary Skill" value="{{notifications.primary_skill}}" required>
+              </div>
+
+
+        <div class="form-group">
+    <label>Select Work Mode:</label>
+    <select class="form-control" name="workmode" required>
+        <option value="">-- Please select work mode --</option>
+        <option value="Work from Office" {% if notifications.workmode == "Work from Office" %}selected{% endif %}>Work from Office</option>
+        <option value="Work from Home" {% if notifications.workmode == "Work from Home" %}selected{% endif %}>Work from Home (Remote)</option>
+        <option value="Hybrid" {% if notifications.workmode == "Hybrid" %}selected{% endif %}>Hybrid</option>
+    </select>
+</div>
+
+
+                <div class="form-group">
+				  <label> Responsibilities:</label>
+                    <textarea type="text" class="form-control" name="responsibilities" placeholder="Enter Responsibilities" required>{{notifications.responsibilities}}</textarea>
+              </div>
+
+
+
+                <div class="form-group">
+				  <label> Role:</label>
+                <input type="text" class="form-control" name="role" placeholder="Enter Role" value="{{notifications.role}}" required>
+              </div>
+
+
+                <input type="submit" value="Submit" class="btn btn-primary py-3 px-5">{{msg}}
+
+            </form>
+
+            </div></div>
+                  </section>
+</body>
+</html>
+{% include 'footer.html' %}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const today = new Date().toISOString().split("T")[0];
+
+        const lastDateField = document.querySelector("input[name='lastdatetoapply']");
+        const interviewDateField = document.querySelector("input[name='interviewdate']");
+
+        if (lastDateField) {
+            // Last Date can't be before today
+            lastDateField.setAttribute("min", today);
+
+            // Update Interview Date min when Last Date changes
+            lastDateField.addEventListener("change", function () {
+                const lastDate = lastDateField.value;
+                if (interviewDateField) {
+                    interviewDateField.setAttribute("min", lastDate);
+                }
+            });
+
+            // Trigger min on page load (edit case)
+            if (lastDateField.value && interviewDateField) {
+                interviewDateField.setAttribute("min", lastDateField.value);
+            }
+        }
+
+        if (interviewDateField) {
+            // Prevent interview date before today if no last date
+            if (!lastDateField.value) {
+                interviewDateField.setAttribute("min", today);
+            }
+        }
+    });
+</script>

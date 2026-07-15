@@ -1,0 +1,100 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+            	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+        }
+        .card {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        .card-img-top {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+{% include 'customer_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Resume Templates</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+<div class="container">
+    <h2 class="text-center mb-4" style="color:black">Choose Your Resume Format</h2>
+    <div class="row">
+
+        <!-- Style 1 -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="{% static 'images/template1.png' %}" class="card-img-top" alt="Style 1">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Modern Style</h5>
+                    <a href="{% url 'resume_style1' %}" class="btn btn-primary">Preview</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Style 2 -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="{% static 'images/template2.png' %}" class="card-img-top" alt="Style 2">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Classic Style</h5>
+                    <a href="{% url 'resume_style2' %}" class="btn btn-primary">Preview</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Style 3 -->
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="{% static 'images/template3.png' %}" class="card-img-top" alt="Style 3">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Elegant Style</h5>
+                    <a href="{% url 'resume_style3' %}" class="btn btn-primary">Preview</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

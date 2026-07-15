@@ -1,0 +1,182 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% include 'customer_header.html' %}
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        .certificates-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .certificate-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            padding: 25px;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        .certificate-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .certificate-title {
+            font-size: 1.4rem;
+            color: teal;
+            margin-bottom: 5px;
+        }
+        .certificate-authority {
+            color: #4b6cb7;
+            font-weight: 500;
+        }
+        .certificate-details {
+            margin-top: 15px;
+        }
+        .detail-item {
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .detail-label {
+            font-weight: 600;
+            color: #555;
+            min-width: 100px;
+            margin-right: 10px;
+        }
+        .detail-value {
+            color: #333;
+            flex: 1;
+        }
+        .validity {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .certificate-actions {
+            margin-top: 20px;
+            text-align: right;
+        }
+        .btn-edit, .btn-delete {
+            padding: 8px 20px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+        }
+        .btn-edit {
+            background: #28a745;
+            margin-right: 10px;
+        }
+        .btn-delete {
+            background: #dc3545;
+        }
+        .no-certificates {
+            text-align: center;
+            padding: 50px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .btn-add {
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+        .add-certificate-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Certificate Details</h2>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="ftco-section bg-light center-container">
+    <div class="container">
+
+        {% if certificationss %}
+            <div class="certificates-container">
+                {% for c in certificationss %}
+                    <div class="certificate-card">
+                        <div class="certificate-header">
+                            <h3 class="certificate-title">{{ c.title }}</h3>
+                            <div class="certificate-authority">Issued by: {{ c.authorized }}</div>
+                        </div>
+                        <div class="certificate-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Email:     </span>
+                                <span class="detail-value">{{ c.customer.email }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Description</span>
+                                <span class="detail-value" style="overflow:auto; max-height:100px;">:{{ c.description }}</span>
+                            </div>
+                            <div class="validity">
+                                <div class="detail-item">
+                                    <span class="detail-label">Valid From:</span>
+                                    <span class="detail-value">{{ c.validfrom }}</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Valid To:</span>
+                                    <span class="detail-value">{{ c.validto }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="certificate-actions">
+                            <a href="{% url 'certificationss_edit' c.id %}" class="btn-edit">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a href="{% url 'certificationss_delete' c.id %}" class="btn-delete"
+                               onclick="return confirm('Are you sure you want to delete this certificate?');">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <div class="add-certificate-container">
+                <a href="{% url 'add_certificationss' %}" class="btn-add">
+                    <i class="fas fa-plus"></i> Add Another Certificate
+                </a>
+            </div>
+
+        {% else %}
+            <div class="no-certificates">
+                <h4 style="color:teal">No Certificates Found</h4>
+                <p>You haven't added any certificates yet.</p>
+                <a class="btn-add" href="{% url 'add_certificationss' %}">
+                    <i class="fas fa-plus"></i> Add Certificate
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

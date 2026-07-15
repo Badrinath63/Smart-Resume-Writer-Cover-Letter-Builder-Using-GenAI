@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+    <meta charset="UTF-8">
+                	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+</head>
+<body>
+   {% include 'customer_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Update My Profile</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+<div class="container">
+          <div class="col-md-6">
+            <form action="{% url 'customer_details_update' %}" class="bg-light p-4 p-md-5 contact-form" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                 <div class="form-group">
+				  <label> Email:</label>
+                <input type="email" class="form-control" name="email"  value="{{customer.email}}" placeholder="Your Email" required readonly>
+              </div>
+
+
+                <div class="form-group">
+				  <label> Name:</label>
+                <input type="text" class="form-control" name="name" value="{{customer.name}}" placeholder="Your Name" required>
+              </div>
+<div class="form-group">
+    <label>Gender:</label><br>
+    <input type="radio" name="gender" value="male" {% if customer.gender == "male" %}checked{% endif %}> Male
+    <input type="radio" name="gender" value="female" {% if customer.gender == "female" %}checked{% endif %}> Female
+    <input type="radio" name="gender" value="others" {% if customer.gender == "others" %}checked{% endif %}> Other
+</div>
+                <div class="form-group">
+				  <label>Role:</label>
+                <input type="text" class="form-control" name="role" placeholder="Your role" value="{{customer.role}}" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Mobile Number:</label>
+                <input type="number" class="form-control" name="number" value="{{customer.number}}" placeholder="Your MobileNumber" required>
+              </div>
+
+                <div class="form-group">
+				  <label> City:</label>
+                <input type="text" class="form-control" name="city" value="{{customer.city}}" placeholder="Your City" required>
+              </div>
+
+                  <div class="form-group">
+				  <label> Primary Skills:</label>
+                <input type="text" class="form-control" name="primary_skill" value="{{customer.primary_skill}}" placeholder="Your Primary Skill" required>
+              </div>
+
+             <div class="form-group">
+				  <label>Upload Picture:</label>{{customer.image}}
+                <input type="file" class="form-control" name="image"  placeholder="Your image" >
+              </div>
+
+                <div class="form-group">
+                    <label>Career Objective:</label>
+                    <textarea cols="51" rows="4" name="desc" required="required"  placeholder="Add Career Objective...">{{customer.desc}}</textarea>
+                </div>
+
+
+
+              <div class="form-group">
+                <input type="hidden" class="form-control" name="password"  value="{{customer.password}}" placeholder="Your password" required>
+              </div>
+
+                <input type="submit" value="Submit" class="btn btn-primary py-3 px-5">{{msg}}
+
+            </form>
+
+		  </div>  </div></div></section>
+</body>
+</html>
+{% include 'footer.html' %}

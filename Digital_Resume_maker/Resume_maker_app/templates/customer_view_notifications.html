@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+
+    {% include 'customer_header.html' %}
+</head>
+<body>
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Notifications</h2>
+            </div>
+        </div>
+    </div>
+</section>
+			      <section class="ftco-section bg-light " >
+<div class="container">
+
+<div class="m-3">
+    <table class="table table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Id</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for notifications in notifications %}
+            <tr>
+                <td>{{ notifications.id }}</td>
+                <td>{{ notifications.title }}</td>
+                <td>{{ notifications.description }}</td>
+                <td>{{ notifications.ndatetime }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: red;">No Data Found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</div></section></body>
+</html>
+
+{% include 'footer.html' %}

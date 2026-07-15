@@ -1,0 +1,163 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% include 'admin_header.html' %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            background-color: #fff3e0;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(212, 160, 23, 0.3);
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: red;
+            height: 60px;
+            overflow-y: auto;
+        }
+        .card-text {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .card-text strong, .card-text i {
+            color: teal;
+        }
+        .text-overflow {
+            height: 80px;
+            overflow-y: auto;
+        }
+        .btn-custom {
+            background-color: #D4A017;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s, box-shadow 0.3s;
+            margin-right: 10px;
+        }
+        .btn-custom:hover {
+            background-color: #b58900;
+            box-shadow: 0 0 10px rgba(212, 160, 23, 0.5);
+        }
+        .btn-delete {
+            background-color: #dc3545;
+        }
+        .btn-delete:hover {
+            background-color: #c82333;
+            box-shadow: 0 0 10px rgba(220, 53, 69, 0.5);
+        }
+        .no-data {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Job Notifications</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="ftco-section bg-light center-container">
+
+
+
+
+<section class="ftco-section contact-section bg-light mb-5">
+  <div class="container">
+    <div class="row g-4">
+      {% if notifications %}
+        {% for job in notifications %}
+        <div class="col-12">
+          <div class="p-4 shadow-sm border-start border-5 rounded-3" style="background-color: #fef9ff; border-color: #6f42c1;">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-primary">#{{ forloop.counter }}</span>
+              <span class="badge bg-info text-dark">{{ job.workmode }}</span>
+            </div>
+
+            <a href="#" target="_blank" class="h5 fw-bold text-decoration-none text-purple" style="color: #5f2caa;">
+              {{ job.jobtitle }}
+            </a>
+
+            <div class="text-muted small mt-1 mb-2">
+              <i class="fas fa-building"></i> {{ job.companyname }} &nbsp; | &nbsp;
+              <i class="fas fa-map-marker-alt"></i> {{ job.location }}
+            </div>
+
+            <p class="mb-2">{{ job.description }}</p>
+
+            <div class="row text-muted small">
+              <div class="col-md-6 mb-1"><i class="fas fa-folder"></i> <strong>Domain:</strong> {{ job.category }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-graduation-cap"></i> <strong>Qualification:</strong> {{ job.qualification }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-users"></i> <strong>Vacancies:</strong> {{ job.vacancies }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-user-clock"></i> <strong>Age Limit:</strong> {{ job.agelimit }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-calendar-alt"></i> <strong>Last Date:</strong> {{ job.lastdatetoapply }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-calendar-check"></i> <strong>Interview:</strong> {{ job.interviewdate }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-money-bill-wave"></i> <strong>Salary:</strong> ₹{{ job.salary }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-history"></i> <strong>Experience:</strong> {{ job.experience }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-tools"></i> <strong>Skills:</strong> {{ job.skillsrequired }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-user-tie"></i> <strong>Role:</strong> {{ job.role }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-tasks"></i> <strong>Responsibilities:</strong> {{ job.responsibilities }}</div>
+              <div class="col-md-6 mb-1"><i class="fas fa-star"></i> <strong>Primary Skill:</strong> {{ job.primary_skill }}</div>
+            </div>
+
+            <div class="mt-3 d-flex justify-content-between align-items-center">
+              <small class="text-muted"><i class="fas fa-clock"></i> Posted on {{ job.adatetime|date:"d M Y, h:i A" }}</small>
+              <div>
+                <a href="{% url 'job_notifications_edit' id=job.id %}" class="btn btn-sm btn-outline-primary me-2">
+                  <i class="fas fa-edit"></i> Edit
+                </a>
+                <a href="{% url 'delete_job_notifications' id=job.id %}" class="btn btn-sm btn-outline-danger"
+                   onclick="return confirm('Do You Want To Delete?')">
+                  <i class="fas fa-trash"></i> Delete
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="col-12 text-center py-4">
+          <i class="fas fa-exclamation-circle fa-2x text-muted mb-2"></i>
+          <p class="text-muted">No Job Notifications Found!</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+    </section>
+    {% include 'footer.html' %}
+
+</body>
+</html>
+
+<style>
+  .text-purple { color: #5f2caa; }
+  .text-purple:hover { color: #4a1c97; }
+</style>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+  	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+</head>
+<body>
+    {% include 'admin_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Add Job Notifications</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="ftco-section bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4">
+            <h4 class="mb-4 text-center text-primary fw-bold">Add Job Notification</h4>
+
+
+            {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+  {% endfor %}
+{% endif %}
+
+
+            <form action="{% url 'add_job_notification' %}" method="POST">
+              {% csrf_token %}
+              <div class="row g-3">
+
+                <!-- Column 1 -->
+                <div class="col-md-6">
+                  <label>Company Name:</label>
+                  <input type="text" class="form-control" name="companyname" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Title:</label>
+                  <input type="text" class="form-control" name="jobtitle" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Domain:</label>
+                  <input type="text" class="form-control" name="category" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Description:</label>
+                    <textarea type="text" class="form-control" name="description" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label>Qualification:</label>
+                  <input type="text" class="form-control" name="qualification" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Vacancies:</label>
+                  <input type="text" class="form-control" name="vacancies" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Age Limit:</label>
+                  <input type="text" class="form-control" name="agelimit" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Last Date To Apply:</label>
+                  <input type="date" class="form-control" name="lastdatetoapply" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Interview Date:</label>
+                  <input type="date" class="form-control" name="interviewdate" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Salary:</label>
+                  <input type="text" class="form-control" name="salary" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Location:</label>
+                  <input type="text" class="form-control" name="location" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Skills Required:</label>
+                  <input type="text" class="form-control" name="skillsrequired" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Experience:</label>
+                  <input type="text" class="form-control" name="experience" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Select Work Mode:</label>
+                  <select class="form-control" name="workmode" required>
+                    <option value="">-- Please select work mode --</option>
+                    <option value="Work from Office">Work from Office</option>
+                    <option value="Work from Home">Work from Home (Remote)</option>
+                    <option value="Hybrid">Hybrid</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label>Responsibilities:</label>
+                  <textarea type="text" class="form-control" name="responsibilities" required></textarea>
+                </div>
+                <div class="col-md-6">
+                  <label>Role:</label>
+                  <input type="text" class="form-control" name="role" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Application Link:</label>
+                  <input type="url" class="form-control" name="application_link" placeholder="https://example.com" required>
+                </div>
+                <div class="col-md-6">
+                  <label>Primary Skills:</label>
+                  <input type="text" class="form-control" name="primary_skill" placeholder="e.g., Python, Django" required>
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12 text-end mt-4">
+                  <button type="submit" class="btn btn-primary px-5 py-2">Submit</button>
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+    {% include 'footer.html' %}
+</body>
+</html>
+
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        const today = new Date().toISOString().split('T')[0];
+
+        const lastDateInput = document.querySelector('input[name="lastdatetoapply"]');
+        const interviewDateInput = document.querySelector('input[name="interviewdate"]');
+
+        // Set minimum dates to today initially
+        lastDateInput.setAttribute('min', today);
+        interviewDateInput.setAttribute('min', today);
+
+        // When Last Date changes, update Interview Date's minimum
+        lastDateInput.addEventListener('change', () => {
+            const lastDateValue = lastDateInput.value;
+
+            // Set Interview Date min to day after last date
+            if (lastDateValue) {
+                const minInterviewDate = new Date(lastDateValue);
+                minInterviewDate.setDate(minInterviewDate.getDate() + 1);
+                interviewDateInput.value = ''; // Reset value
+                interviewDateInput.setAttribute('min', minInterviewDate.toISOString().split('T')[0]);
+            }
+        });
+    });
+</script>

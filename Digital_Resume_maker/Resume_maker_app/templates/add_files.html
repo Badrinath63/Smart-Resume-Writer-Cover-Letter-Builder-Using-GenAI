@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+    <meta charset="UTF-8">
+    	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+</head>
+<body>
+   {% include 'admin_header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Add Files</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+<div class="container">
+                <div class="col-md-6 ">
+            <form action="{% url 'add_files' %}" method="POST" enctype="multipart/form-data" class="bg-light p-4 p-md-5 contact-form">
+    {% csrf_token %}
+
+    <div class="form-group mb-3">
+        <label for="title"> Title:</label>
+        <input type="text" id="title" name="title" class="form-control" placeholder="Your Title" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="description"> Description:</label>
+        <textarea type="text" id="description" name="description" class="form-control" placeholder="Your Description" required></textarea>
+    </div>
+
+                 <div class="form-group mb-3">
+        <label for="technology"> Technology:</label>
+        <input type="text" id="technology" name="technology" class="form-control" placeholder="Your Technology" required>
+    </div>
+
+    <div class="form-group mb-3">
+        <label for="category">Select Category:</label>
+        <select id="category" name="category" class="form-control" required>
+            <option value="" disabled selected>Please select category</option>
+            <option value="Fresher">Fresher</option>
+            <option value="Experience">Experience</option>
+        </select>
+    </div>
+
+    <div class="form-group mb-4">
+        <label for="files">Upload File:</label>
+        <input type="file" id="files" name="files" class="form-control" required>
+    </div>
+
+    <input type="submit" value="Submit" class="btn btn-primary py-3 px-5">
+</form>
+              {{msg}}
+
+		  </div>  </div></section>
+</body>
+</html>
+{% include 'footer.html' %}
+

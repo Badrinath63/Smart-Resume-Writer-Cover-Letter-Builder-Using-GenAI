@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DIGITAL RESUME MAKER</title>
+{% load static %}
+ <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
+	    <div class="container">
+	     <img src="{% static 'images/digital_resume_maker.png' %}" height="100px" width="370px">
+	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="oi oi-menu"></span> Menu
+	      </button>
+
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav nav ml-auto">
+                <li class="nav-item"><a href="{% url 'admin_home' %}" class="nav-link"><span>Home</span></a></li>
+
+<!--<li class="nav-item dropdown">-->
+<!--        <a class="nav-link dropdown-toggle"  id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">-->
+<!--          Profile-->
+<!--        </a>-->
+<!--        <div class="dropdown-menu" aria-labelledby="navbarDropdown">-->
+<!--          <a class="dropdown-item" href="{% url 'customer_details_display' %}">Personal Details</a>-->
+<!--          <a class="dropdown-item" href="{% url 'summary_details' %}">Career Summary</a>-->
+<!--          <a class="dropdown-item" href="{% url 'education_details' %}">Academic Qualification</a>-->
+<!--          <a class="dropdown-item" href="{% url 'hobbies_details' %}">Hobbies</a>-->
+<!--          <a class="dropdown-item" href="{% url 'project_details' %}">Projects Details</a>-->
+<!--          <a class="dropdown-item" href="{% url 'skill_details' %}">Technical Skills</a>-->
+<!--          <a class="dropdown-item" href="{% url 'language_details' %}">language Known</a>-->
+<!--          <a class="dropdown-item" href="{% url 'experience_details' %}">Work Experience </a>-->
+<!--          <a class="dropdown-item" href="{% url 'dec_details' %}">Declaration </a>-->
+<!--        </div>-->
+<!--      </li>-->
+                <li class="dropdown nav-item">
+            <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Notifications
+            </a>
+
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                <a class="dropdown-item" href="{% url 'notification' %}" style="color:black">Add Notifications</a>
+              <a class="dropdown-item" href="{% url 'view_notifications' %}" style="color:black">View Notifications</a>
+<!--                <a class="dropdown-item" href="{% url 'admin_logout' %}" style="color:black">Logout</a>-->
+            </div>
+          </li>
+                <li class="dropdown nav-item">
+            <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Job Notifications
+            </a>
+
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                <a class="dropdown-item" href="{% url 'add_job_notification' %}" style="color:black">Add Job Notifications</a>
+              <a class="dropdown-item" href="{% url 'view_job_notifications' %}" style="color:black">View Job Notifications</a>
+<!--                <a class="dropdown-item" href="{% url 'admin_logout' %}" style="color:black">Logout</a>-->
+            </div>
+          </li>
+                <li class="dropdown nav-item">
+            <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+               Files
+            </a>
+
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                <a class="dropdown-item" href="{% url 'add_files' %}" style="color:black">Add Files</a>
+              <a class="dropdown-item" href="{% url 'view_add_filess' %}" style="color:black">View Files</a>
+<!--                <a class="dropdown-item" href="{% url 'admin_logout' %}" style="color:black">Logout</a>-->
+            </div>
+          </li>
+
+
+                   <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav nav ml-auto">
+                <li class="nav-item"><a href="{% url 'view_users' %}" class="nav-link"><span>Users</span></a></li>
+
+
+
+
+                <li class="dropdown nav-item">
+            <a class="nav-link dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Account
+            </a>
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+              <a class="dropdown-item" href="{% url 'admin_change_password' %}" style="color:black">Change Password</a>
+                <a class="dropdown-item" href="{% url 'admin_logout' %}" style="color:black">Logout</a>
+            </div>
+          </li>
+<!--	          <li class="nav-item"><a href="{% url 'admin_change_password' %}" class="nav-link"><span>ChangePassword</span></a></li>-->
+<!--	          <li class="nav-item"><a href="{% url 'view_users' %}" class="nav-link"><span>Users</span></a></li>-->
+<!--              <li class="nav-item"><a href="{% url 'notification' %}" class="nav-link"><span>Add Notifications</span></a></li>-->
+<!--	          <li class="nav-item"><a href="{% url 'view_notifications' %}" class="nav-link"><span>View Notifications</span></a></li>-->
+<!--              <li class="nav-item"><a href="{% url 'add_job_notification' %}" class="nav-link"><span>Add Job Notifications</span></a></li>-->
+<!--              <li class="nav-item"><a href="{% url 'view_job_notifications' %}" class="nav-link"><span>View Job Notifications</span></a></li>-->
+<!--	          <li class="nav-item"><a href="{% url 'admin_logout' %}" class="nav-link"><span>Logout</span></a></li>-->
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+</body>
+</html>

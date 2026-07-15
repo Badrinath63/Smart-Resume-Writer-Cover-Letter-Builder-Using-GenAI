@@ -1,0 +1,74 @@
+<!-- templates/create_resume.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+
+    {% include 'customer_header.html' %}
+    <style>
+        .template-card {
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .template-img {
+            height: 350px;
+            object-fit: cover;
+        }
+        .btn-view {
+            background-color: #17a2b8;
+            color: white;
+        }
+        .btn-download {
+            background-color: #28a745;
+            color: white;
+        }
+        .pdf-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Create Resume</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section contact-section bg-light">
+    <div class="container">
+        <div class="row">
+            <!-- Template 1 -->
+            <div class="col-md-4">
+                <div class="card template-card text-center">
+                    <i class="far fa-file-pdf pdf-icon"></i>
+                    <img src="{% static 'images/basicresume.jpg' %}" class="card-img-top template-img" alt="Resume Template 1">
+                    <div class="card-body">
+                        <h5 class="card-title">Professional Blue</h5>
+                        <a class="btn btn-view mr-2" href="{% static 'images/basicresume.jpg' %}" target="_blank">View</a>
+                        <a class="btn btn-download" href="{% url 'generate_resume_template1' %}"
+                           onclick="return confirm('Make sure your profile is filled out completely!')">Download</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- You can copy and modify this for Template 2, 3 etc. -->
+        </div>
+    </div>
+</section>
+
+{% include 'footer.html' %}
+{% include 'script.html' %}
+</body>
+</html>

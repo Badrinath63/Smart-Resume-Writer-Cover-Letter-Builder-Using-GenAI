@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        .resume-container {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: #fff;
+            padding: 25mm 20mm;
+            box-sizing: border-box;
+            color: #000;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        h2, h3 {
+            color: #007bff;
+        }
+
+        h3 {
+            font-size: 18px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        .section-item {
+            margin-bottom: 10px;
+        }
+
+        .section-item small {
+            color: #555;
+        }
+
+        p {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .back-button {
+            padding: 20px;
+            text-align: left;
+        }
+
+        /* Hide on print */
+        @media print {
+            .download-btn,
+            .back-button {
+                display: none !important;
+            }
+            body {
+                background: none;
+                margin: 0;
+            }
+            .resume-container {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 🔙 Back Button -->
+<div class="back-button">
+    <a href="http://127.0.0.1:8000/resume/templates/" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-left"></i> Back to Main Page
+    </a>
+</div>
+
+<div class="resume-container" id="resume-content">
+    {% for customer in customers %}
+    <div class="header">
+        <h2>{{ customer.name }}</h2>
+        <p>{{ customer.role }}</p>
+        <p>{{ customer.email }} | {{ customer.number }} | {{ customer.city }}</p>
+    </div>
+    {% endfor %}
+
+    <h3>Profile Summary</h3>
+    {% if summarys %}
+        {% for s in summarys %}
+            <p>{{ s.summary }}</p>
+        {% endfor %}
+    {% else %}
+        <p>No profile summary available.</p>
+    {% endif %}
+
+    <h3>Education</h3>
+    {% for e in educations %}
+        <div class="section-item">
+            <strong>{{ e.year }}</strong> — {{ e.education }}, {{ e.college }}
+        </div>
+    {% endfor %}
+
+    <h3>Projects</h3>
+    {% for p in projects %}
+        <div class="section-item">
+            <strong>{{ p.title }}</strong><br>
+            <small>{{ p.description }}</small>
+        </div>
+    {% endfor %}
+
+    <h3>Work Experience</h3>
+    {% for exp in experiences %}
+        <div class="section-item">
+            <strong>{{ exp.companyname }}</strong> ({{ exp.fromyear }} - {{ exp.toyear }})<br>
+            <small>Role: {{ exp.role }} | Duration: {{ exp.years }}</small>
+        </div>
+    {% endfor %}
+
+    <h3>Skills</h3>
+    {% for s in skills %}
+        <p>{{ s.skill }} ({{ s.catagery }}) — {{ s.percentage }}%</p>
+    {% endfor %}
+
+    <h3>Languages</h3>
+    {% for l in languages %}
+        <p>{{ l.language }} — {{ l.percent }}%</p>
+    {% endfor %}
+
+    <h3>Achievements</h3>
+    {% for a in achievements %}
+        <p>{{ a.achievement }}</p>
+    {% endfor %}
+
+    <h3>Certifications</h3>
+    {% for c in certifications %}
+        <p>{{ c.title }} by {{ c.authorized }} (Valid till: {{ c.validto }})</p>
+    {% endfor %}
+
+    <h3>Hobbies</h3>
+    {% for h in hobbies %}
+        <p>{{ h.hobbies }}</p>
+    {% endfor %}
+
+    <h3>Declaration</h3>
+    {% for d in decs %}
+        <p>{{ d.declaration }}</p>
+    {% endfor %}
+
+    <p style="text-align:right; font-weight: bold;">— {{ customers.0.name }}</p>
+</div>
+
+<!-- ✅ Download Button -->
+<div class="text-center my-4 download-btn">
+    <button class="btn btn-success" onclick="downloadPDF()">
+        <i class="fas fa-download"></i> Download PDF
+    </button>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<script>
+    function downloadPDF() {
+        const element = document.getElementById('resume-content');
+        const opt = {
+            margin: 0,
+            filename: 'My_Resume.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, scrollY: 0 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>

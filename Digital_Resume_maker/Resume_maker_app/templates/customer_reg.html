@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+    <meta charset="UTF-8">
+            	<link rel="icon" href="{% static 'images/jjj.jpg' %}" type="image/png">
+
+
+</head>
+<body>
+   {% include 'header.html' %}
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Customer Registration</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section contact-section bg-light mb-5">
+    <div class="container">
+          <div class="col-md-6">
+            <form action="{% url 'customer_reg' %}" class="bg-light p-4 p-md-5 contact-form" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+               <h6 style="color:red">  {{msg}}</h6>
+
+                <div class="form-group">
+				  <label> Email :</label>
+                <input type="email" class="form-control" name="email" placeholder="Your Email" required>
+              </div>
+              <div class="form-group">
+				  <label> Password :</label>
+                <input type="password" class="form-control" name="password" placeholder="Your Password" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Name :</label>
+                <input type="text" class="form-control" name="name" placeholder="Your Name" required>
+              </div>
+          <div class="form-group">
+          <label>Gender :</label>
+                <input type="radio" name="gender" value="male"> Male
+                <input type="radio" name="gender" value="female"> Female
+                <input type="radio" name="gender" value="others"> Other
+</div>
+                <div class="form-group">
+				  <label>Role :</label>
+                <input type="text" class="form-control" name="role" placeholder="Your role" required>
+              </div>
+
+                <div class="form-group">
+				  <label> Mobile Number :</label>
+<input type="text" class="form-control" name="number" placeholder="Your Mobile Number"
+       pattern="[6-9]{1}[0-9]{9}" maxlength="10" minlength="10" required
+       title="Enter a valid 10-digit mobile number starting with 6, 7, 8, or 9">
+              </div>
+
+                <div class="form-group">
+				  <label> City :</label>
+                <input type="text" class="form-control" name="city" placeholder="Your City" required>
+              </div>
+
+                   <div class="form-group">
+				  <label>Primary Skill:</label>
+                <input type="text" class="form-control" name="primary_skill" placeholder="Enter Your Primary Skill" required>
+              </div>
+
+             <div class="form-group">
+				  <label>Upload Picture :</label>
+                <input type="file" class="form-control" name="image" placeholder="Your image" multiple required>
+              </div>
+
+
+                <div class="form-group">
+                    <label>Career Objective :</label>
+                    <textarea cols="51" rows="5" name="desc" required="required" placeholder=" career objective"></textarea>
+                </div>
+
+
+                <input type="submit" value="Submit" class="btn btn-primary py-3 px-5">
+
+            </form>
+
+		  </div>  </div></section>
+</body>
+</html>
+{% include 'footer.html' %}

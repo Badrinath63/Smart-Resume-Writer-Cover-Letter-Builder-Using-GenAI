@@ -1,0 +1,147 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    {% include 'customer_header.html' %}
+
+    <!-- FontAwesome + Style -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        .summary-card {
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            background: white;
+        }
+
+        .summary-header {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .summary-header h4 {
+            color: teal;
+            margin-bottom: 10px;
+        }
+
+        .summary-header p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .summary-content {
+            line-height: 1.8;
+            color: #333;
+            font-size: 1rem;
+            text-align: justify;
+            word-break: break-word; /* Wraps long unbroken text */
+            white-space: normal;     /* Allows automatic wrapping */
+        }
+
+        .action-buttons {
+            margin-top: 25px;
+        }
+
+        .btn-edit {
+            background: #28a745;
+            color: white;
+            padding: 8px 20px;
+            margin-right: 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .btn-add {
+            background: #007bff;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        .no-summary {
+            text-align: center;
+            padding: 40px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            background: white;
+        }
+
+        h2.section-title {
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<br><br><br>
+<!-- Background Image -->
+<br><br><br>
+
+<section class="ftco-section ftco-hireme img" style="background-image: url('{% static 'images/resume_maker_background.png' %}');">
+    <div class="container">
+        <div class="row justify-content-start">
+            <div class="col-md-7 text-left">
+                <h2 style="margin-top:120px; color:brown">Summary Details</h2>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="ftco-section bg-light">
+    <div class="container">
+
+        {% if summarys %}
+            {% for summary in summarys %}
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h4>Your Career Objective</h4>
+                        <p><i class="fas fa-envelope"></i> {{ summary.customer.email }}</p>
+<!--                    </div>-->
+<!--                    <div class="summary-content">-->
+                        <h6 style="color:blue">-> {{ summary.summary }}</h6>
+                    </div>
+                    <div class="action-buttons">
+                        <a href="{% url 'summary_edit' summary.id %}" class="btn-edit">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+                        <a href="{% url 'summary_delete' summary.id %}" class="btn-delete"
+                           onclick="return confirm('Really want to delete?');">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-summary">
+                <h4 style="color:teal">No Career Summary Found</h4>
+                <p>You haven't created a career summary yet. Add one to showcase your professional journey.</p>
+                <a href="{% url 'add_summary' %}" class="btn-add">
+                    <i class="fas fa-plus"></i> Add Career Summary
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</section>
+
+{% include 'footer.html' %}
+</body>
+</html>

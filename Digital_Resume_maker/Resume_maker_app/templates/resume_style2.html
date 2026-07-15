@@ -1,0 +1,206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+
+    <!-- Bootstrap & Font Awesome -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #e0e0e0;
+            font-family: 'Georgia', serif;
+        }
+
+        .a4-sheet {
+            background: #fff;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            padding: 20mm;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            box-sizing: border-box;
+        }
+
+        .left-column {
+            background: #f5f5f5;
+            padding: 15px;
+            border-right: 2px solid #ccc;
+        }
+
+        .section-title {
+            font-weight: bold;
+            border-bottom: 1px solid #bbb;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .skills-group strong {
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        img.profile-pic {
+            width: 100%;
+            max-width: 150px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .info-label {
+            font-weight: bold;
+        }
+
+        .download-btn {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .a4-sheet * {
+            page-break-inside: avoid;
+        }
+
+        .back-button {
+            padding: 20px;
+            text-align: left;
+        }
+
+        /* 🔧 Fix long words overflow */
+        p, span, div, li {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            word-break: break-word;
+            hyphens: auto;
+        }
+
+        @media print {
+            .download-btn, .back-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Back to Main Page -->
+<div class="back-button">
+    <a href="http://127.0.0.1:8000/resume/templates/" class="btn btn-outline-primary">
+        <i class="fas fa-arrow-left"></i> Back to Main Page
+    </a>
+</div>
+
+<!-- Resume Content -->
+<div class="a4-sheet" id="resume-content">
+    <div class="row">
+        <!-- Left Column -->
+        <div class="col-4 left-column">
+            {% for customer in customers %}
+                <img src="{{ customer.image.url }}" alt="Profile" class="profile-pic">
+                <h4>{{ customer.name }}</h4>
+                <p><span class="info-label">Role:</span> {{ customer.role }}</p>
+                <p><span class="info-label">Email:</span> {{ customer.email }}</p>
+                <p><span class="info-label">Phone:</span> {{ customer.number }}</p>
+                <p><span class="info-label">City:</span> {{ customer.city }}</p>
+            {% endfor %}
+
+            <div class="section-title">Skills</div>
+            {% for category, skill_list in grouped_skills %}
+                <div class="skills-group">
+                    <strong>{{ category }}:</strong>
+                    {% for skill in skill_list %}
+                        {{ skill.skill }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="section-title">Languages</div>
+            {% for language in languages %}
+                <p>{{ language.language }} - {{ language.percent }}%</p>
+            {% endfor %}
+
+            <div class="section-title">Hobbies</div>
+            <ul>
+                {% for hobbie in hobbies %}
+                    <li>{{ hobbie.hobbies }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-8 pl-4">
+            <div class="section-title">Profile Summary</div>
+            {% for summary in summarys %}
+                <p>{{ summary.summary }}</p>
+            {% endfor %}
+
+            <div class="section-title">Education</div>
+            {% for edu in educations %}
+                <p><strong>{{ edu.year }}:</strong> {{ edu.education }} | {{ edu.college }}</p>
+            {% endfor %}
+
+            <div class="section-title">Projects</div>
+            {% for p in projects %}
+                <p><strong>{{ p.title }}</strong><br>{{ p.description }}</p>
+            {% endfor %}
+
+            <div class="section-title">Experience</div>
+            {% for exp in experiences %}
+                <p><strong>{{ exp.companyname }}</strong> ({{ exp.fromyear }} - {{ exp.toyear }})</p>
+            {% endfor %}
+
+            <div class="section-title">Achievements</div>
+            <ul>
+                {% for a in achievements %}
+                    <li>{{ a.title }} - {{ a.description }}</li>
+                {% endfor %}
+            </ul>
+
+            <div class="section-title">Certifications</div>
+            <ul>
+                {% for c in certifications %}
+                    <li>{{ c.title }} ({{ c.validfrom }} to {{ c.validto }})</li>
+                {% endfor %}
+            </ul>
+
+            <div class="section-title">Declaration</div>
+            {% for d in decs %}
+                <p>{{ d.dec }}</p>
+            {% endfor %}
+            <p style="text-align:right; font-weight:bold;">— {{ customers.0.name }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Download Button -->
+<div class="download-btn">
+    <button class="btn btn-success" onclick="downloadPDF()">
+        <i class="fas fa-download"></i> Download PDF
+    </button>
+</div>
+
+<!-- html2pdf JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+    function downloadPDF() {
+        const element = document.getElementById('resume-content');
+        const opt = {
+            margin: 0,
+            filename: 'Resume_A4_Style.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+        };
+        html2pdf().set(opt).from(element).save();
+    }
+</script>
+
+</body>
+</html>

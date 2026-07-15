@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>{% load static %}
+    <meta charset="UTF-8">
+
+    {% include 'admin_header.html' %}
+</head>
+
+<br><br><br>
+<img src="{% static 'images/resume1216.png' %}" width="100%" height="600px"/>
+<section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
+    	<div class="container">
+    		<div class="row d-flex">
+    			<div class="col-md-6 col-lg-5 d-flex">
+    				<div class="img-about img d-flex align-items-stretch">
+    					<div class="overlay"></div>
+	    				<div class="img d-flex align-self-stretch align-items-center" ><img src="{% static 'images/jjj.jpg' %}" height="400" width="350px">
+	    				</div>
+    				</div>
+    			</div>
+    			<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
+    				<div class="row justify-content-start pb-3">
+		          <div class="col-md-12 heading-section ftco-animate">
+					  <ul style="color:white">
+						  <li>A resume is a formal document that a job applicant creates to itemize their qualifications for a position.</li>
+						 <li>  A resume is usually accompanied by a customized cover letter in which the applicant expresses an interest in a specific job or company and draws attention to the most relevant specifics on the resume.</li>
+						  <li>The resume's sole purpose is to land you an interview. A resume is to give your potential employer a feel for your past experience and skills. Remember you are trying to sell yourself, so emphasize your strengths.</li>
+<li>A resume is a summary of your academic and personal experiences, including before- and after-school activities, volunteer work, and/or jobs.</li>
+</ul>
+
+		          </div>
+		        </div>
+	          <div class="counter-wrap ftco-animate d-flex mt-md-3">
+              <div class="text">
+              	<p class="mb-4">
+
+                </p>
+              </div>
+	          </div>
+	        </div>
+        </div>
+    	</div>
+    </section>
+</html>
+
+
+
+
+    <style>
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(<%=request.getContextPath()%>/images/bg_12.jpg);
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: gold;
+            margin-bottom: 30px;
+            position: relative;
+            text-align: center;
+        }
+        .section-title:after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: #3498db;
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .about-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+            background: white;
+        }
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+        .about-card img {
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .about-card .card-body {
+            padding: 20px;
+        }
+        .about-card .card-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .about-card .card-text {
+            font-size: 1rem;
+            color: #7f8c8d;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        .process-step {
+            text-align: center;
+            padding: 20px;
+        }
+        .process-step img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        .process-step h4 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .process-step p {
+            font-size: 0.95rem;
+            color: #7f8c8d;
+        }
+        .cta-section {
+            background: #3498db;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin: 50px 0;
+        }
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        .cta-section .btn {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            border-radius: 25px;
+            transition: background 0.3s;
+        }
+        .cta-section .btn:hover {
+            background: #1a252f;
+        }
+    </style>
+
+
+<style>
+    .ftco-section {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        margin-bottom: 0; /* Remove margin between sections */
+    }
+
+    .no-margin-top {
+        margin-top: 0 !important; /* Remove top margin of the second card */
+    }
+
+    .img-fluid {
+        max-height: 350px;
+        object-fit: cover;
+        width: 100%;
+    }
+</style>
+
+
+<!-- About Us Section - Card 1 -->
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+             <b>   <p class="text-justify">
+                    At <strong>Resume Maker</strong>, we are passionate about helping job seekers stand out in a competitive market.
+                    Our team of HR experts, career coaches, and designers collaborates to create resumes that showcase your unique skills and achievements.
+                    With years of experience across industries, we craft tailored resumes that resonate with recruiters and hiring managers,
+                    giving you the edge you need to land your dream job.
+                </p>
+                <p class="text-justify">
+                    Our platform combines user-friendly tools with professional templates to make resume creation seamless and effective.
+                    Whether you're a recent graduate or a seasoned professional, Resume Maker is your trusted partner in career advancement.
+                </p></b>
+            </div>
+            <div class="col-md-6">
+                <img src="{% static 'images/project-3.jpg' %}" class="img-fluid rounded" alt="Our Team">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Us Section - Card 2 -->
+<section class="ftco-section bg-light no-margin-top">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+              <b>  <p class="text-justify">
+                    At <strong>Resume Maker</strong>, At Digital Resume Maker, we believe that everyone deserves the opportunity to present themselves confidently in front of potential employers. Our platform is user-friendly, mobile-responsive, and built to make resume creation not just efficient but enjoyable
+                </p>
+                <p class="text-justify">
+                    That’s why we’ve built an intelligent platform that empowers job seekers to design resumes that not only highlight their strengths but also captivate recruiters’ attention
+                </p></b>
+            </div>
+            <div class="col-md-6">
+                <img src="{% static 'images/resume1213.jpg' %}" class="img-fluid rounded" alt="Our Team">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <section class="ftco-section bg-light">
+        <div class="container">
+<!--            <h2 class="section-title">Who We Are</h2>-->
+            <div class="row">
+                <div class="col-md-6">
+                  <b>  <p class="text-justify">
+                        At <strong>Resume Maker</strong>, your one-stop solution for creating modern, professional, and personalized resumes in minutes. In today’s fast-paced digital world, standing out from the crowd is crucial. That’s why we’ve built an intelligent platform that empowers job seekers to design resumes that not only highlight their strengths but also captivate recruiters’ attention.
+                    </p>
+                    <p class="text-justify">
+                        Our mission is to simplify the resume-building process by offering smart templates, real-time editing tools, and expert tips to help you showcase your experience, skills, and achievements. Whether you're a fresher, experienced professional, or someone making a career switch — we've got templates tailored just for you.
+                    </p></b>
+                </div>
+                <div class="col-md-6">
+                    <img src="{% static 'images/resume1216.png' %}" class="img-fluid rounded" alt="Our Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission and Vision Section -->
+    <section class="ftco-section">
+        <div class="container">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <div class="card-body">
+                            <i class="fas fa-bullseye feature-icon"></i>
+                            <h3 class="card-title">Our Mission</h3>
+                            <p class="card-text">
+                                To empower individuals by providing intuitive tools and expertly designed resumes that highlight their strengths, boost confidence, and secure job opportunities.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <div class="card-body">
+                            <i class="fas fa-eye feature-icon"></i>
+                            <h3 class="card-title">Our Vision</h3>
+                            <p class="card-text">
+                                To be the global leader in resume creation, transforming how job seekers present themselves and unlocking career potential worldwide.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+ <!-- Resume Development Process Section -->
+<section class="ftco-section bg-light">
+  <style>
+    .process-step-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 25px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .process-step-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .process-step-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .process-step-card h4 {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #222;
+    }
+
+    .process-step-card p {
+      font-size: 15px;
+      color: #555;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: #007bff;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .row.equal-height {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .row.equal-height > [class*='col-'] {
+      display: flex;
+    }
+  </style>
+
+  <div class="container">
+    <h2 class="text-center mb-5" style="font-weight:700; color:black;">How We Build Your Resume</h2>
+
+    <div class="row equal-height">
+
+      <!-- Step 1 -->
+      <div class="col-md-4 mb-4">
+        <div class="process-step-card">
+          <div class="step-number">1</div>
+          <img src="{% static 'images/template1.png' %}" alt="Step 1">
+          <h4>Enter Your Details</h4>
+          <p>Fill in your personal, educational, and professional details using our simple and user-friendly form.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="col-md-4 mb-4">
+        <div class="process-step-card">
+          <div class="step-number">2</div>
+          <img src="{% static 'images/template2.png' %}" alt="Step 2">
+          <h4>Choose a Template</h4>
+          <p>Pick from modern, professional resume templates that match your career goals and industry.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="col-md-4 mb-4">
+        <div class="process-step-card">
+          <div class="step-number">3</div>
+          <img src="{% static 'images/template3.png' %}" alt="Step 3">
+          <h4>Download Resume</h4>
+          <p>Generate your resume instantly in PDF format and start applying for jobs with confidence.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+{% include 'footer.html' %}
